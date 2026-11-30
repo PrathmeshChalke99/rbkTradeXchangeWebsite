@@ -1,19 +1,12 @@
 "use client";
 
-/**
- * Scroll-driven pinned story.
- * Desktop: the section pins to the screen and scrolling plays it - a giant outlined word drifts
- * sideways, a progress rail fills, the step list lights up and a 3D card flips to the next step.
- * After the last step the pin releases and the page carries on.
- * Mobile / reduced motion: a plain stacked list, no pinning.
- * Built on framer-motion (already in the project), so no extra dependency.
- */
 import { useRef, useState, type ReactNode } from "react";
 import {
   motion,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
@@ -41,29 +34,36 @@ function FlipCard({
 }) {
   const t = (i + 0.5) / n;
   const wide = 0.5 / n;
-  const near = 0.2 / n;
+  const near = 0.24 / n;
+
   const first = i === 0;
   const last = i === n - 1;
+
   const input = [
     first ? -0.01 : t - wide,
     first ? 0 : t - near,
     last ? 1 : t + near,
     last ? 1.01 : t + wide,
   ];
+
   const opacity = useTransform(p, input, [first ? 1 : 0, 1, 1, last ? 1 : 0]);
+
   const rotateX = useTransform(p, input, [
-    first ? 0 : -35,
+    first ? 0 : -12,
     0,
     0,
-    last ? 0 : 30,
+    last ? 0 : 12,
   ]);
-  const y = useTransform(p, input, [first ? 0 : 80, 0, 0, last ? 0 : -80]);
+
+  const y = useTransform(p, input, [first ? 0 : 45, 0, 0, last ? 0 : -45]);
+
   const scale = useTransform(p, input, [
-    first ? 1 : 0.92,
+    first ? 1 : 0.96,
     1,
     1,
-    last ? 1 : 0.92,
+    last ? 1 : 0.96,
   ]);
+
   return (
     <motion.div
       style={{
@@ -73,6 +73,7 @@ function FlipCard({
         scale,
         transformPerspective: 1200,
         pointerEvents: active ? "auto" : "none",
+        visibility: active ? "visible" : "hidden",
       }}
       className="absolute inset-0 flex items-center"
       aria-hidden={!active}
@@ -87,7 +88,7 @@ export function PinnedJourney({
   heading,
   bgWord,
   items,
-  perStep = 55,
+  perStep = 32,
   tone = "white",
   label,
 }: {
@@ -95,7 +96,6 @@ export function PinnedJourney({
   heading: ReactNode;
   bgWord: string;
   items: JourneyItem[];
-
   perStep?: number;
   tone?: "white" | "paper";
   label: string;
@@ -103,24 +103,39 @@ export function PinnedJourney({
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+
   const n = items.length;
 
-  const { scrollYProgress: p } = useScroll({
+  const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
   });
+
+  const p = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 32,
+    mass: 0.35,
+  });
+
   const wordX = useTransform(p, [0, 1], ["0%", "-18%"]);
-  useMotionValueEvent(p, "change", (v) => {
-    const i = Math.min(n - 1, Math.max(0, Math.floor(v * n * 0.999)));
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const i = Math.min(n - 1, Math.max(0, Math.floor(v * n)));
+
     setActive((prev) => (prev === i ? prev : i));
   });
 
   const jump = (i: number) => {
     const el = ref.current;
     if (!el) return;
+
     const top = el.getBoundingClientRect().top + window.scrollY;
     const range = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + range * ((i + 0.5) / n), behavior: "smooth" });
+
+    window.scrollTo({
+      top: top + range * ((i + 0.5) / n),
+      behavior: "smooth",
+    });
   };
 
   const bg = tone === "paper" ? "bg-brand-paper" : "bg-white";
@@ -129,7 +144,9 @@ export function PinnedJourney({
     <section aria-label={label} className={cn("relative", bg)}>
       <div
         ref={ref}
-        style={{ height: `calc(100vh + ${(n - 1) * perStep}vh)` }}
+        style={{
+          height: `calc(100vh + ${(n - 1) * perStep}vh)`,
+        }}
         className={cn("relative hidden", !reduce && "lg:block")}
       >
         <div className="sticky top-0 h-screen overflow-hidden">
@@ -147,9 +164,11 @@ export function PinnedJourney({
           <div className="relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-12 px-8 pt-20">
             <div>
               <span className="eyebrow">{eyebrow}</span>
+
               <h2 className="mt-3 text-h2 font-semibold text-brand-ink">
                 {heading}
               </h2>
+
               <div className="relative mt-9 flex gap-6">
                 <div className="relative w-1 shrink-0 rounded-full bg-brand-line">
                   <motion.span
@@ -157,6 +176,7 @@ export function PinnedJourney({
                     className="absolute inset-0 origin-top rounded-full bg-gradient-to-b from-[#FA7F63] to-[#022350]"
                   />
                 </div>
+
                 <ol className="space-y-3.5" role="tablist" aria-label={label}>
                   {items.map((s, k) => (
                     <li key={s.id}>
@@ -165,7 +185,7 @@ export function PinnedJourney({
                         aria-selected={k === active}
                         onClick={() => jump(k)}
                         className={cn(
-                          "flex items-center gap-3 text-left transition-all duration-500",
+                          "flex items-center gap-3 text-left transition-all duration-300",
                           k === active
                             ? "translate-x-1 opacity-100"
                             : "opacity-40 hover:opacity-70",
@@ -181,6 +201,7 @@ export function PinnedJourney({
                         >
                           {String(k + 1).padStart(2, "0")}
                         </span>
+
                         <span className="text-[15px] font-semibold text-brand-ink">
                           {s.label}
                         </span>
@@ -214,10 +235,12 @@ export function PinnedJourney({
       >
         <Reveal>
           <span className="eyebrow">{eyebrow}</span>
+
           <h2 className="mt-3 max-w-2xl text-h2 font-semibold text-brand-ink">
             {heading}
           </h2>
         </Reveal>
+
         <ol className="mt-10 grid gap-5 md:grid-cols-2">
           {items.map((s, k) => (
             <Reveal key={s.id} delay={k * 0.05}>
