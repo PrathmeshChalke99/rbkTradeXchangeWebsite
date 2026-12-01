@@ -8,7 +8,7 @@ import {
   SplitRow,
 } from "@/components/platform/blocks";
 import { shots } from "@/lib/platform-assets";
-import { ReportViewer } from "@/components/platform/report-viewer";
+import { ReportDemo } from "@/components/platform/report-demo";
 
 export const metadata: Metadata = {
   title: "LC Discrepancy Analysis | RBK TradeXchange",
@@ -83,19 +83,15 @@ export default function LCDiscrepancyPage() {
           }
         />
 
-        <SplitRow
+      </Band>
+
+      <Band tone="paper" id="report">
+        <BandHeading
           eyebrow="03 · Report"
-          title="Take a written report to your team."
+          title="Watch the AI build your report."
           text="Findings are graded by severity, with the clause referenced and a suggested correction."
-          visual={
-            <ReportViewer
-              src="/platform/lc-discrepancies/LC_Discrepancy_Report.pdf"
-              title="LC Discrepancy Assessment Report"
-              subtitle="Sample report on test data"
-              filename="LC_Discrepancy_Report.pdf"
-            />
-          }
         />
+        <ReportDemo variant="lc" />
       </Band>
 
 

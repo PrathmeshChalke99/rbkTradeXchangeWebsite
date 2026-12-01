@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 type Pt = [number, number];
-const LAND: Pt[][] = [
+export const LAND: Pt[][] = [
   // North America
   [
     [-168, 66],
@@ -199,7 +199,7 @@ const LAND: Pt[][] = [
   ],
 ];
 
-function inside(lon: number, lat: number, poly: Pt[]) {
+export function inside(lon: number, lat: number, poly: Pt[]) {
   let c = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
     const [xi, yi] = poly[i];

@@ -59,6 +59,10 @@ export const siteConfig = {
         label: "Document Management",
         href: "/trade-management/document-management",
       },
+      {
+        label: "Shipment Tracking",
+        href: "/trade-management/shipment-tracking",
+      },
       { label: "E-Docs Studio", href: "/documents" },
     ],
     Company: [

@@ -1,4 +1,4 @@
-import { AssessIcon, CartIcon, ContractIcon, DocIcon, DocStackIcon, LcIcon, NetworkIcon, PortalIcon, ReceiptIcon, SparkleIcon } from "@/components/platform/icons";
+import { AssessIcon, CartIcon, ContractIcon, DocIcon, DocStackIcon, LcIcon, NetworkIcon, PortalIcon, ReceiptIcon, ShipIcon, SparkleIcon } from "@/components/platform/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -37,6 +37,7 @@ const nextLinks = [
   { href: "/trade-management/lc-discrepancy", label: "LC Discrepancy Analysis", text: "Check an LC before you present it", icon: LcIcon, tint: "#e8684a" },
   { href: "/trade-management/client-assessment", label: "Client Assessment", text: "Run an eligibility test", icon: AssessIcon, tint: "#0f9a8a" },
   { href: "/trade-management/document-management", label: "Document Management", text: "One home for your documents", icon: DocStackIcon, tint: "#2f8fd0" },
+  { href: "/trade-management/shipment-tracking", label: "Shipment Tracking", text: "Container, B/L or booking no.", icon: ShipIcon, tint: "#1d5fd6" },
 ];
 
 export default function TradeManagementPage() {
@@ -112,8 +113,8 @@ export default function TradeManagementPage() {
       </Band>
 
       <Band tone="white">
-        <BandHeading eyebrow="Go deeper" title="Four tools inside the portal." />
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-brand-line bg-brand-line sm:grid-cols-2">
+        <BandHeading eyebrow="Go deeper" title="Five tools inside the portal." />
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-brand-line bg-brand-line sm:grid-cols-2 [&>*:last-child:nth-child(odd)]:sm:col-span-2">
           {nextLinks.map((l) => (
             <Link
               key={l.href}
