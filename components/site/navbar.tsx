@@ -208,7 +208,7 @@ function Marquee({
                 href={item.href}
                 tabIndex={clone ? -1 : undefined}
                 className="
-                group/item relative inline-flex items-center gap-3
+                group group/item relative inline-flex items-center gap-3
                 overflow-hidden rounded-xl
                 border border-dashed border-slate-300
                 bg-white px-5 py-3
@@ -227,8 +227,7 @@ function Marquee({
                     rounded-lg bg-white
                     text-orange-500
                     transition-all duration-300
-                    group-hover/item:bg-orange-600-600
-                    group-hover/item:text-orange-600
+                    group-hover/item:text-orange-500
                     [&>svg]:h-[18px] [&>svg]:w-[18px]
                   "
                 >
@@ -438,7 +437,7 @@ function FinanceMenu() {
                   <span className="min-w-0 flex-1">
                     <span
                       className={cn(
-                        "block text-sm font-semibold",
+                        "block text-sm font-semibold group-hover:text-brand-blue",
                         active ? "text-brand-blue" : "text-brand-ink",
                       )}
                     >

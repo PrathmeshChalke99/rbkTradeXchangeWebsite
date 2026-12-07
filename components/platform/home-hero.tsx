@@ -210,6 +210,46 @@ const slides: Slide[] = [
     visual: <Collage />,
   },
   {
+    id: "corporate",
+    tab: "Business & Corporate Finance",
+    eyebrow: "Business & Corporate Finance",
+    title: (
+      <>
+        Capital for operations.{" "}
+        <span className="gradient-text">Finance for expansion.</span>
+      </>
+    ),
+    text: "Working capital, term loans, project finance, guarantees and strategic corporate finance.",
+    chips: ["Business loans", "OD / CC", "Project finance", "M&A"],
+    cta: {
+      label: "Explore corporate finance",
+      href: "/finance/corporate-finance",
+    },
+    glow: "bg-brand-violet/15",
+    visual: (
+      <SceneCard label="Corporate finance">
+        <GrowthBars />
+      </SceneCard>
+    ),
+  },
+  {
+    id: "trade",
+    tab: "Trade Portal & TradeAI",
+    eyebrow: "Trade Portal & TradeAI",
+    title: (
+      <>
+        Manage your entire trade journey on{" "}
+        <span className="gradient-text">one platform.</span>
+      </>
+    ),
+    text: "Orders, documents and checks in one portal, with an AI assistant that flags discrepancies early.",
+    chips: ["Trade portal", "AI documentation", "LC analysis", "Risk analysis"],
+    cta: { label: "Explore the trade portal", href: "/trade-management" },
+    cta2: { label: "Meet TradeAI", href: "/trade-management/tradeai" },
+    glow: "bg-brand-sky/20",
+    visual: <TradeScene />,
+  },
+  {
     id: "documents",
     tab: "Document Management",
     eyebrow: "Document Management",
@@ -244,26 +284,9 @@ const slides: Slide[] = [
     ),
   },
   {
-    id: "trade",
-    tab: "Trade Portal & TradeAI",
-    eyebrow: "04 · Trade Portal & TradeAI",
-    title: (
-      <>
-        Manage your entire trade journey on{" "}
-        <span className="gradient-text">one platform.</span>
-      </>
-    ),
-    text: "Orders, documents and checks in one portal, with an AI assistant that flags discrepancies early.",
-    chips: ["Trade portal", "AI documentation", "LC analysis", "Risk analysis"],
-    cta: { label: "Explore the trade portal", href: "/trade-management" },
-    cta2: { label: "Meet TradeAI", href: "/trade-management/tradeai" },
-    glow: "bg-brand-sky/20",
-    visual: <TradeScene />,
-  },
-  {
     id: "network",
     tab: "Network & RBK Pay",
-    eyebrow: "05 · Business Network & Payments",
+    eyebrow: "Business Network & Payments",
     title: (
       <>
         Connect, organise and{" "}
@@ -277,38 +300,11 @@ const slides: Slide[] = [
     glow: "bg-[#FA7F63]/15",
     visual: <NetworkScene />,
   },
-  {
-    id: "intl",
-    tab: "International Trade Finance",
-    eyebrow: "01 · International Trade Finance",
-    title: (
-      <>
-        Finance every stage of your{" "}
-        <span className="gradient-text">global trade.</span>
-      </>
-    ),
-    text: "Import and export finance, LC discounting and more, aligned with your cross-border transactions.",
-    chips: [
-      "Import finance",
-      "Pre & post-shipment",
-      "LC discounting",
-      "Buyer & supplier credit",
-    ],
-    cta: {
-      label: "Explore international trade finance",
-      href: "/finance/international-trade-finance",
-    },
-    glow: "bg-brand-blue/15",
-    visual: (
-      <SceneCard label="Cross-border trade">
-        <ShipRoute />
-      </SceneCard>
-    ),
-  },
+
   {
     id: "domestic",
     tab: "Domestic Supply Chain Finance",
-    eyebrow: "02 · Domestic Supply Chain Finance",
+    eyebrow: "Domestic Supply Chain Finance",
     title: (
       <>
         Unlock working capital across your{" "}
@@ -334,25 +330,30 @@ const slides: Slide[] = [
     ),
   },
   {
-    id: "corporate",
-    tab: "Business & Corporate Finance",
-    eyebrow: "03 · Business & Corporate Finance",
+    id: "intl",
+    tab: "International Trade Finance",
+    eyebrow: "International Trade Finance",
     title: (
       <>
-        Capital for operations.{" "}
-        <span className="gradient-text">Finance for expansion.</span>
+        Finance every stage of your{" "}
+        <span className="gradient-text">global trade.</span>
       </>
     ),
-    text: "Working capital, term loans, project finance, guarantees and strategic corporate finance.",
-    chips: ["Business loans", "OD / CC", "Project finance", "M&A"],
+    text: "Import and export finance, LC discounting and more, aligned with your cross-border transactions.",
+    chips: [
+      "Import finance",
+      "Pre & post-shipment",
+      "LC discounting",
+      "Buyer & supplier credit",
+    ],
     cta: {
-      label: "Explore corporate finance",
-      href: "/finance/corporate-finance",
+      label: "Explore international trade finance",
+      href: "/finance/international-trade-finance",
     },
-    glow: "bg-brand-violet/15",
+    glow: "bg-brand-blue/15",
     visual: (
-      <SceneCard label="Corporate finance">
-        <GrowthBars />
+      <SceneCard label="Cross-border trade">
+        <ShipRoute />
       </SceneCard>
     ),
   },

@@ -41,11 +41,11 @@ export function GlossIcon({
       className={cn(
         "inline-flex shrink-0 items-center justify-center transition-all duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:scale-110",
         sizes[size],
-        "group-hover:text-[#f97316]",
+        "text-[color:var(--gi)] group-hover:text-[#f97316]",
         className,
       )}
       style={{
-        color: onDark ? adj(tint, 95) : tint,
+        ["--gi" as string]: onDark ? adj(tint, 95) : tint,
         boxShadow: `inset 0 0 0 1px ${tint}${onDark ? "55" : "2e"}`,
       }}
     >

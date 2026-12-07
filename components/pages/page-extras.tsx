@@ -1,16 +1,13 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 
 /**
  * Site-wide scroll helpers, added once in the (site) layout:
- *  - a thin coral reading-progress bar at the very top
  *  - a back-to-top button that appears after scrolling down
  */
 export function PageExtras() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 });
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -22,11 +19,6 @@ export function PageExtras() {
 
   return (
     <>
-      <motion.div
-        aria-hidden
-        style={{ scaleX }}
-        className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-gradient-to-r from-[#FA7F63] via-[#FB906F] to-brand-navy"
-      />
       <AnimatePresence>
         {showTop && (
           <motion.button
