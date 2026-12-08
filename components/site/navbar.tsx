@@ -1040,10 +1040,6 @@ export function Navbar() {
                 })}
 
                 {[
-                  ["How it works", "/how-it-works"],
-                  ["E-Docs", "/documents"],
-                  ["Resources", "/resources"],
-                  ["Pricing", "/pricing"],
                   ["FAQ", "/faq"],
                   ["Contact", "/contact"],
                 ].map(([label, href]) => (

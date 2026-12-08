@@ -154,7 +154,10 @@ export function TexaShowcase() {
             </BrowserFrame>
           </div>
           <TradeAIBot className="absolute -bottom-8 right-4 hidden h-[20rem] sm:block xl:right-8 xl:h-[22rem]" />
-          <TradeAIBot className="mx-auto mt-4 h-56 sm:hidden" />
+          <TradeAIBot
+            className="relative mx-auto mt-14 flex h-52 justify-center sm:hidden"
+            bubbleClassName="-top-11 inset-x-0 mx-auto w-max"
+          />
         </div>
       </Reveal>
     </div>
