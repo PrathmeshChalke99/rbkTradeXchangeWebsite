@@ -4,6 +4,7 @@ import { type CSSProperties } from "react";
 import { HeroCopy, heroPad } from "./hero-copy";
 import { Crumbs } from "@/components/documents/doc-heroes";
 import { cn } from "@/lib/utils";
+import { landDots } from "./world-map";
 import { motion, useReducedMotion }
 
 
@@ -203,15 +204,8 @@ export function CategoryHero({
   productCount?: number;
   subCount?: number;
 }) {
-  const bg =
-    slug === "international-trade-finance"
-      ? "bg-[#eef4ff]"
-      : slug === "domestic-supply-chain-finance"
-        ? "bg-[#effaf6]"
-        : "bg-[#f2f3fd]";
-
   return (
-    <section className={cn("relative overflow-hidden", bg)}>
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid absolute inset-0 opacity-60" aria-hidden />
       <div
         className={cn(
@@ -253,87 +247,95 @@ export function CategoryHero({
 }
 
 export function ShipRoute() {
-  const d = "M 70 190 C 160 20, 360 20, 450 190";
+  const d = "M 70 196 C 150 40, 370 40, 450 196";
+  const stages: [number, string][] = [
+    [0.18, "Pre-shipment"],
+    [0.5, "LC"],
+    [0.82, "Post-shipment"],
+  ];
   return (
     <svg
-      viewBox="0 0 520 260"
+      viewBox="0 0 520 270"
       className="h-auto w-full"
       role="img"
-      aria-label="Goods moving from exporter to importer"
+      aria-label="Goods moving from exporter to importer with finance at each stage"
     >
-      <path
-        d={d}
-        fill="none"
-        stroke="#022350"
-        strokeOpacity="0.15"
-        strokeWidth="2"
-      />
-      <path
-        d={d}
-        fill="none"
-        stroke="#1d5fd6"
-        strokeWidth="2.4"
-        className="flow-dash"
-      />
+      <defs>
+        <linearGradient id="sr-sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1d5fd6" stopOpacity="0" />
+          <stop offset="1" stopColor="#1d5fd6" stopOpacity="0.12" />
+        </linearGradient>
+        <linearGradient id="sr-line" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#1d5fd6" />
+          <stop offset="1" stopColor="#2f8fd0" />
+        </linearGradient>
+      </defs>
+      <rect x="0" y="170" width="520" height="100" rx="16" fill="url(#sr-sea)" />
+      {[205, 225, 245].map((y, i) => (
+        <path
+          key={y}
+          d={`M 20 ${y} q 20 -7 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0`}
+          fill="none"
+          stroke="#1d5fd6"
+          strokeOpacity={0.12 - i * 0.025}
+          strokeWidth="1.5"
+        />
+      ))}
+      <path d={d} fill="none" stroke="#022350" strokeOpacity="0.1" strokeWidth="3" strokeLinecap="round" />
+      <path d={d} fill="none" stroke="url(#sr-line)" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 9" className="flow-dash" />
+
+      {/* ship travelling the route */}
       <g>
-        <circle r="9" fill="#022350">
-          <animateMotion dur="6s" repeatCount="indefinite" path={d} />
+        <animateMotion dur="8s" repeatCount="indefinite" path={d} rotate="auto" />
+        <circle r="18" fill="#1d5fd6" fillOpacity="0.14">
+          <animate attributeName="r" values="14;22;14" dur="2s" repeatCount="indefinite" />
         </circle>
-        <circle r="16" fill="#1d5fd6" fillOpacity="0.2">
-          <animateMotion dur="6s" repeatCount="indefinite" path={d} />
-        </circle>
+        <circle r="10" fill="#022350" />
+        <path d="M -4 -4 L 5 0 L -4 4 Z" fill="#fff" />
       </g>
+
+      {/* ports */}
       {[
-        [70, 190, "Exporter"],
-        [450, 190, "Importer"],
-      ].map(([x, y, l]) => (
+        [70, "Exporter"],
+        [450, "Importer"],
+      ].map(([x, l]) => (
         <g key={String(l)}>
-          <circle
-            cx={Number(x)}
-            cy={Number(y)}
-            r="12"
-            fill="#fff"
-            stroke="#022350"
-            strokeWidth="2.5"
-          />
-          <text
-            x={Number(x)}
-            y={Number(y) + 34}
-            textAnchor="middle"
-            className="fill-[#022350] text-[13px] font-bold"
-          >
+          <circle cx={Number(x)} cy="196" r="14" fill="none" stroke="#1d5fd6" strokeWidth="1.5">
+            <animate attributeName="r" values="12;26" dur="2.4s" repeatCount="indefinite" />
+            <animate attributeName="stroke-opacity" values="0.6;0" dur="2.4s" repeatCount="indefinite" />
+          </circle>
+          <circle cx={Number(x)} cy="196" r="12" fill="#fff" stroke="#022350" strokeWidth="2.5" />
+          <circle cx={Number(x)} cy="196" r="4.5" fill="#FA7F63" />
+          <text x={Number(x)} y="236" textAnchor="middle" className="fill-[#022350] text-[13px] font-bold">
             {l}
           </text>
         </g>
       ))}
-      {[
-        [160, 80, "Pre-shipment"],
-        [260, 52, "LC"],
-        [360, 80, "Post-shipment"],
-      ].map(([x, y, l]) => (
-        <g key={String(l)}>
-          <rect
-            x={Number(x) - 48}
-            y={Number(y) - 14}
-            width="96"
-            height="26"
-            rx="13"
-            fill="#FA7F63"
-          />
-          <text
-            x={Number(x)}
-            y={Number(y) + 4}
-            textAnchor="middle"
-            className="fill-[#022350] text-[11px] font-bold"
-          >
-            {l}
-          </text>
-        </g>
-      ))}
+
+      {/* finance stages, lit one after another */}
+      {stages.map(([t, l], i) => {
+        const pts = [
+          [150, 112],
+          [260, 64],
+          [370, 112],
+        ][i];
+        return (
+          <g key={l} transform={`translate(${pts[0]} ${pts[1]})`}>
+            <g>
+              <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" begin={`${i * 0.6}s`} repeatCount="indefinite" />
+              <rect x="-50" y="-14" width="100" height="28" rx="14" fill="#fff" stroke="#FA7F63" strokeWidth="1.5" />
+              <circle cx="-34" cy="0" r="5" fill="#FA7F63" />
+              <text x="6" y="4" textAnchor="middle" className="fill-[#022350] text-[11px] font-bold">
+                {l}
+              </text>
+            </g>
+          </g>
+        );
+      })}
     </svg>
   );
 }
-  
+
 const NODES = ["Supplier", "Manufacturer", "Distributor", "Dealer"];
 
 const R = 28; 
@@ -524,92 +526,102 @@ export function ChainFlow() {
 }
 
 export function GrowthBars() {
-  const DATA: { label: string; value: number }[] = [
-    { label: "Working capital", value: 72 },
-    { label: "Term loans", value: 58 },
-    { label: "Asset & project finance", value: 86 },
-    { label: "Strategic corporate finance", value: 44 },
+  const DATA = [
+    { label: "Working capital", short: "Working capital", value: 52 },
+    { label: "Term loans", short: "Term loans", value: 80 },
+    { label: "Asset & project finance", short: "Project finance", value: 112 },
+    { label: "Strategic corporate finance", short: "Strategic finance", value: 150 },
   ];
-
-  const TICKS = [100, 75, 50, 25, 0];
   const reduce = useReducedMotion();
+  const dots = landDots();
+  const BASE = 200;
+  const BW = 62;
+  const GAP = 38;
+  const X0 = 60;
+  const pts = DATA.map((d, i) => [X0 + i * (BW + GAP) + BW / 2, BASE - d.value - 14] as const);
+  const line = `M ${pts[0][0] - 40} ${pts[0][1] + 6} L ${pts[0][0]} ${pts[0][1]} L ${pts[1][0]} ${pts[1][1] - 6} L ${pts[2][0]} ${pts[2][1] - 4} L ${pts[3][0] - 8} ${pts[3][1] - 12}`;
+  const vp = { once: true, amount: 0.4 } as const;
 
   return (
-    <div
+    <svg
+      viewBox="0 0 520 300"
+      className="h-auto w-full"
       role="img"
-      aria-label={`Corporate finance solution areas: ${DATA.map(
-        (d) => `${d.label} ${d.value}%`,
-      ).join(", ")}`}
-      className="w-full"
+      aria-label={`Corporate finance growth: ${DATA.map((d) => d.label).join(", ")}`}
     >
-      <div className="flex gap-3">
-        <div className="flex h-64 flex-col justify-between pr-1 text-right text-xs text-brand-ink/50 sm:h-72">
-          {TICKS.map((t) => (
-            <span key={t} className="leading-none tabular-nums">
-              {t}
-            </span>
-          ))}
-        </div>
+      <defs>
+        <linearGradient id="gb-bar" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#1d5fd6" />
+          <stop offset="1" stopColor="#2f8fd0" />
+        </linearGradient>
+        <linearGradient id="gb-refl" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1d5fd6" stopOpacity="0.22" />
+          <stop offset="1" stopColor="#1d5fd6" stopOpacity="0" />
+        </linearGradient>
+      </defs>
 
-        <div className="flex-1">
-          <div className="relative h-64 sm:h-72">
-            <div className="absolute inset-0 flex flex-col justify-between">
-              {TICKS.map((t) => (
-                <div
-                  key={t}
-                  className={
-                    t === 0
-                      ? "border-t border-brand-ink/30"
-                      : "border-t border-dashed border-brand-line"
-                  }
-                />
-              ))}
-            </div>
+      {/* faint world map */}
+      <g transform="translate(0 6) scale(0.72)" fill="#022350" fillOpacity="0.1">
+        {dots.map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="1.7" />
+        ))}
+      </g>
 
-            <div className="relative grid h-full grid-cols-4 gap-3 sm:gap-6">
-              {DATA.map((d, i) => (
-                <div
-                  key={d.label}
-                  className="group flex h-full flex-col items-center justify-end"
-                >
-                  <motion.span
-                    className="mb-1.5 text-sm font-bold tabular-nums text-brand-ink"
-                    initial={reduce ? false : { opacity: 0, y: 6 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.6 }}
-                    transition={{ delay: 0.5 + i * 0.12, duration: 0.4 }}
-                  >
-                    {d.value}%
-                  </motion.span>
+      {/* bars + reflections */}
+      {DATA.map((d, i) => {
+        const x = X0 + i * (BW + GAP);
+        return (
+          <g key={d.label}>
+            <motion.rect
+              x={x}
+              width={BW}
+              rx="5"
+              fill="url(#gb-bar)"
+              initial={reduce ? false : { y: BASE, height: 0 }}
+              whileInView={{ y: BASE - d.value, height: d.value }}
+              viewport={vp}
+              transition={{ delay: i * 0.15, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            />
+            <rect x={x} y={BASE + 2} width={BW} height="34" rx="5" fill="url(#gb-refl)" />
+            <motion.text
+              x={x + BW / 2}
+              y={BASE + 54}
+              textAnchor="middle"
+              className="fill-[#022350] text-[11px] font-semibold"
+              initial={reduce ? false : { opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={vp}
+              transition={{ delay: 0.6 + i * 0.15 }}
+            >
+              {d.short}
+            </motion.text>
+          </g>
+        );
+      })}
 
-                  <motion.div
-                    className="w-full max-w-[56px] rounded-t-lg bg-gradient-to-t from-[#4c5fd5] to-[#FA7F63] shadow-[0_6px_16px_-6px_rgba(76,95,213,0.5)] transition-[filter] duration-200 group-hover:brightness-110"
-                    initial={reduce ? false : { height: 0 }}
-                    whileInView={{ height: `${d.value}%` }}
-                    viewport={{ once: true, amount: 0.6 }}
-                    transition={{
-                      delay: i * 0.12,
-                      duration: 0.9,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-3 grid grid-cols-4 gap-3 sm:gap-6">
-            {DATA.map((d) => (
-              <p
-                key={d.label}
-                className="text-center text-xs font-semibold leading-snug text-brand-ink sm:text-sm"
-              >
-                {d.label}
-              </p>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+      {/* trend line with arrow head */}
+      <motion.path
+        d={line}
+        fill="none"
+        stroke="#FA7F63"
+        strokeWidth="7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={reduce ? false : { pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={vp}
+        transition={{ delay: 0.5, duration: 1.4, ease: "easeInOut" }}
+      />
+      <motion.polygon
+        points="-4,-15 24,0 -4,15"
+        transform={`translate(${pts[3][0] - 8} ${pts[3][1] - 12}) rotate(-31)`}
+        fill="#FA7F63"
+        initial={reduce ? false : { opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={vp}
+        transition={{ delay: 1.8, duration: 0.4 }}
+      />
+      <line x1="40" x2="500" y1={BASE} y2={BASE} stroke="#022350" strokeOpacity="0.25" />
+    </svg>
   );
 }

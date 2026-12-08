@@ -13,7 +13,6 @@ import { Spot } from "@/components/platform/spot";
 import { DocCard } from "@/components/pages/doc-card";
 import { RevealGroup, RevealItem } from "@/components/pages/reveal";
 
-export const dynamicParams = false;
 export const generateStaticParams = () => eDocs.map((d) => ({ slug: d.slug }));
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const d = getDoc(params.slug);

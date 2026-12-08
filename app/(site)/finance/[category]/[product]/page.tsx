@@ -24,7 +24,6 @@ import { FaqList } from "@/components/pages/faq-list";
 import { RevealGroup, RevealItem } from "@/components/pages/reveal";
 import { OnThisPage } from "@/components/pages/on-this-page";
 
-export const dynamicParams = false;
 export const generateStaticParams = () =>
   allProducts.map((p) => ({ category: p.category.slug, product: p.slug }));
 export function generateMetadata({

@@ -12,7 +12,6 @@ import { CategoryCard } from "@/components/pages/category-card";
 import { Photo } from "@/components/pages/photo";
 import { RevealGroup, RevealItem } from "@/components/pages/reveal";
 
-export const dynamicParams = false;
 export const generateStaticParams = () => categories.map((c) => ({ category: c.slug }));
 export function generateMetadata({ params }: { params: { category: string } }): Metadata {
   const c = getCategory(params.category);

@@ -27,7 +27,7 @@ export function PlatformHero() {
   return (
     <section
       ref={ref}
-      className="hero-night relative overflow-hidden text-white"
+      className="hero-unified relative overflow-hidden"
     >
       <div className="dot-grid-light absolute inset-0 opacity-40" aria-hidden />
       <div
@@ -37,12 +37,11 @@ export function PlatformHero() {
         )}
       >
         <HeroCopy
-          dark
           eyebrow="Platform"
           title={
             <>
               The technology behind{" "}
-              <span className="gradient-text-light">every trade.</span>
+              <span className="gradient-text">every trade.</span>
             </>
           }
           text="Trade management, AI documentation, finance applications and payments, in one cloud workspace for importers and exporters."
@@ -55,7 +54,7 @@ export function PlatformHero() {
             style={{ y: yBack }}
             className="absolute left-0 top-0 w-[66%] -rotate-3"
           >
-            <BrowserFrame dark>
+            <BrowserFrame>
               <PanShot shot={shots.dashboard} aspect={1.3} duration={24} />
             </BrowserFrame>
           </motion.div>
@@ -63,7 +62,7 @@ export function PlatformHero() {
             style={{ y: yMid }}
             className="absolute right-0 top-[14%] w-[62%] rotate-2"
           >
-            <BrowserFrame dark>
+            <BrowserFrame>
               <PanShot
                 shot={shots.tradeFlow}
                 aspect={1.2}
@@ -76,17 +75,17 @@ export function PlatformHero() {
             style={{ y: yFront }}
             className="absolute bottom-0 left-[10%] w-[64%]"
           >
-            <BrowserFrame dark>
+            <BrowserFrame>
               <PanShot shot={shots.lc} aspect={1.7} />
             </BrowserFrame>
           </motion.div>
           <FloatTag tone="coral" className="right-2 top-0" delay={0.6}>
             TradeAI
           </FloatTag>
-          <FloatTag tone="dark" className="-left-2 bottom-[32%]" delay={0.9}>
+          <FloatTag tone="light" className="-left-2 bottom-[32%]" delay={0.9}>
             UCP 600 / ISBP 821 checks
           </FloatTag>
-          <FloatTag tone="dark" className="bottom-2 right-0" delay={1.2}>
+          <FloatTag tone="light" className="bottom-2 right-0" delay={1.2}>
             Business network
           </FloatTag>
         </div>
@@ -105,17 +104,15 @@ const financeTicker = [
 ];
 
 const financeChips: [string, string][] = [
-  ["Import Finance", "left-[0%] top-[12%]"],
-  ["LC Discounting", "right-[0%] top-[24%]"],
-  ["Invoice Discounting", "left-[-2%] bottom-[26%]"],
-  ["Working Capital", "right-[2%] bottom-[12%]"],
-  ["Project Finance", "left-[24%] bottom-[0%]"],
-  ["Export Finance", "right-[22%] top-[0%]"],
+  ["Import Finance", "left-[0%] top-[6%]"],
+  ["LC Discounting", "right-[0%] top-[6%]"],
+  ["Invoice Discounting", "left-[0%] bottom-[6%]"],
+  ["Working Capital", "right-[0%] bottom-[6%]"],
 ];
 
 export function FinanceHero() {
   return (
-    <section className="relative overflow-hidden bg-[#fff8f4]">
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid absolute inset-0 opacity-70" aria-hidden />
       <div
         className="aurora-blob -left-20 top-10 h-96 w-96 bg-[#FA7F63]/20"
@@ -183,7 +180,7 @@ export function FinanceHero() {
 
 export function TradeHero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#022350] via-[#0a3a7a] to-[#1d5fd6] text-white">
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid-light absolute inset-0 opacity-30" aria-hidden />
       <div
         className="aurora-blob -right-24 top-0 h-96 w-96 bg-brand-sky/30"
@@ -196,12 +193,11 @@ export function TradeHero() {
         )}
       >
         <HeroCopy
-          dark
           eyebrow="Trade Portal"
           title={
             <>
               Run your entire trade{" "}
-              <span className="gradient-text-light">from one screen.</span>
+              <span className="gradient-text">from one screen.</span>
             </>
           }
           text="Orders, documents, checks and payments for every import and export, tracked step by step."
@@ -212,7 +208,7 @@ export function TradeHero() {
           }}
         />
         <div className="relative">
-          <BrowserFrame dark url="dashboard.rbktradexchange.com">
+          <BrowserFrame url="dashboard.rbktradexchange.com">
             <PanShot shot={shots.tradeFlow} aspect={1.15} duration={34} />
           </BrowserFrame>
           <FloatTag tone="coral" className="-right-2 -top-4" delay={0.8}>
@@ -226,7 +222,7 @@ export function TradeHero() {
 
 export function DashboardHero() {
   return (
-    <section className="relative overflow-hidden bg-brand-paper">
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid absolute inset-0 opacity-60" aria-hidden />
       <div
         className="aurora-blob left-1/2 top-40 h-96 w-[40rem] -translate-x-1/2 bg-brand-sky/20"

@@ -32,6 +32,7 @@ import {
 import { GlossIcon, LogoTile } from "./gloss-icon";
 import type { AnyIcon } from "./icons";
 import { Spot } from "./spot";
+import { Illustration, type IllName } from "./illustrations";
 import { cn } from "@/lib/utils";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -72,7 +73,7 @@ const right: Pillar[] = [
   {
     icon: SparkleIcon,
     tint: "#e8684a",
-    title: "Trade Portal & TradeAI",
+    title: "Trade Portal & TEXA",
     text: "Trade portal, AI documentation, risk analysis.",
     href: "/trade-management",
   },
@@ -127,8 +128,9 @@ function PillarCard({ p, i, side }: { p: Pillar; i: number; side: "l" | "r" }) {
 
 export function EcosystemHub() {
   const ys = [17, 50, 83];
-  const lp = ys.map((y) => `M0 ${y} C 26 ${y}, 30 50, 50 50`);
-  const rp = ys.map((y) => `M100 ${y} C 74 ${y}, 70 50, 50 50`);
+  const ends = [[33, 39], [26, 50], [33, 61]];
+  const lp = ys.map((y, i) => `M0 ${y} C 16 ${y}, ${ends[i][0] - 14} ${ends[i][1]}, ${ends[i][0]} ${ends[i][1]}`);
+  const rp = ys.map((y, i) => `M100 ${y} C 84 ${y}, ${100 - ends[i][0] + 14} ${ends[i][1]}, ${100 - ends[i][0]} ${ends[i][1]}`);
   const paths = [...lp, ...rp];
 
   return (
@@ -141,16 +143,19 @@ export function EcosystemHub() {
 
       <div className="relative order-first mx-auto flex h-60 w-full max-w-xs items-center justify-center lg:order-none lg:h-auto lg:max-w-none">
         <svg
-          className="absolute inset-0 hidden h-full w-full lg:block"
+          className="absolute inset-y-0 -left-5 -right-5 hidden h-full w-[calc(100%+2.5rem)] lg:block"
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           aria-hidden
         >
           <defs>
-            <linearGradient id="eco-line" x1="0" x2="1">
-              <stop offset="0" stopColor="#022350" stopOpacity="0.25" />
-              <stop offset="0.5" stopColor="#FA7F63" stopOpacity="0.9" />
-              <stop offset="1" stopColor="#022350" stopOpacity="0.25" />
+            <linearGradient id="eco-line-l" gradientUnits="userSpaceOnUse" x1="0" x2="30" y1="0" y2="0">
+              <stop offset="0" stopColor="#022350" stopOpacity="0.35" />
+              <stop offset="1" stopColor="#FA7F63" stopOpacity="0.95" />
+            </linearGradient>
+            <linearGradient id="eco-line-r" gradientUnits="userSpaceOnUse" x1="100" x2="70" y1="0" y2="0">
+              <stop offset="0" stopColor="#022350" stopOpacity="0.35" />
+              <stop offset="1" stopColor="#FA7F63" stopOpacity="0.95" />
             </linearGradient>
           </defs>
           {paths.map((d, i) => (
@@ -158,11 +163,11 @@ export function EcosystemHub() {
               key={d}
               d={d}
               fill="none"
-              stroke="url(#eco-line)"
+              stroke="#022350" strokeOpacity="0.35"
               strokeWidth="1.4"
               vectorEffect="non-scaling-stroke"
-              initial={{ pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1.5, delay: 0.3 + i * 0.12, ease }}
             />
@@ -228,127 +233,27 @@ export function EcosystemHub() {
   );
 }
 
-function NetworkScene() {
-  return (
-    <div className="relative h-full w-full" aria-hidden>
-      <span className="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/40" />
-      <span className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/25" />
-      <span
-        className="spin-slow absolute inset-0"
-        style={{ "--spin": "18s" } as CSSProperties}
-      >
-        {[0, 1, 2, 3, 4].map((k) => {
-          const a = (k / 5) * Math.PI * 2;
-          return (
-            <i
-              key={k}
-              className="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_14px_rgba(255,255,255,0.9)]"
-              style={{
-                left: `${(50 + 38 * Math.cos(a)).toFixed(2)}%`,
-                top: `${(50 + 38 * Math.sin(a)).toFixed(2)}%`,
-              }}
-            />
-          );
-        })}
-      </span>
-      <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-lift">
-        <Network className="h-5 w-5 text-[#2f8fd0]" />
-      </span>
-    </div>
-  );
-}
-
-function DocScene() {
-  return (
-    <div
-      className="relative flex h-full w-full items-center justify-center"
-      aria-hidden
-    >
-      {[
-        { r: -14, x: -34, c: "bg-white/70", d: "0s" },
-        { r: 0, x: 0, c: "bg-white/85", d: "0.15s" },
-        { r: 14, x: 34, c: "bg-white", d: "0.3s" },
-      ].map((p, i) => (
-        <span
-          key={i}
-          className={cn(
-            "absolute flex h-28 w-20 flex-col gap-1.5 rounded-lg p-2.5 shadow-lift transition duration-500 ease-out-expo group-hover:-translate-y-2",
-            p.c,
-          )}
-          style={{
-            transform: `translateX(${p.x * 0.5}px) rotate(${p.r}deg)`,
-            transitionDelay: p.d,
-          }}
-        >
-          <i className="block h-1.5 w-8 rounded bg-[#022350]/70" />
-          <i className="block h-1 w-full rounded bg-[#022350]/15" />
-          <i className="block h-1 w-4/5 rounded bg-[#022350]/15" />
-          <i className="block h-1 w-3/5 rounded bg-[#022350]/15" />
-          <i className="mt-auto block h-2 w-10 self-end rounded bg-[#FA7F63]" />
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function PayScene() {
-  const rows = ["$", "€", "£"];
-  return (
-    <div
-      className="flex h-full w-full flex-col items-center justify-center gap-3"
-      aria-hidden
-    >
-      {rows.map((c, i) => (
-        <div key={c} className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-sm font-bold text-[#022350] shadow-lift">
-            {c}
-          </span>
-          <svg viewBox="0 0 80 10" className="h-2.5 w-20">
-            <path
-              d="M0 5 L 72 5"
-              className="flow-dash"
-              stroke="#fff"
-              strokeWidth="2"
-              fill="none"
-              style={{ animationDelay: `${i * 0.3}s` }}
-            />
-            <path
-              d="M68 1 L 78 5 L 68 9"
-              stroke="#fff"
-              strokeWidth="2"
-              fill="none"
-            />
-          </svg>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FA7F63] text-sm font-bold text-[#022350] shadow-lift">
-            ₹
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 const beyond = [
   {
     href: "/platform/business-network",
     title: "Business Network",
     text: "Connect with buyers, suppliers, manufacturers and business partners.",
-    grad: "linear-gradient(140deg,#022350,#2f8fd0)",
-    scene: <NetworkScene />,
+    bg: "linear-gradient(160deg,#f2f8ff,#e1efff)",
+    ill: "network" as IllName,
   },
   {
     href: "/trade-management/document-management",
     title: "Document Management",
     text: "All your business documents, organised in one place.",
-    grad: "linear-gradient(140deg,#0a3a7a,#0a3a7a)",
-    scene: <DocScene />,
+    bg: "linear-gradient(160deg,#f4f8ff,#e4eefc)",
+    ill: "docs" as IllName,
   },
   {
     href: "/platform/rbk-pay",
     title: "RBK Pay",
     text: "Receive international payments in India. Simplify cross-border collections.",
-    grad: "linear-gradient(140deg,#022350,#e8684a)",
-    scene: <PayScene />,
+    bg: "linear-gradient(160deg,#fff7f2,#ffe9df)",
+    ill: "pay" as IllName,
   },
 ];
 
@@ -366,14 +271,13 @@ export function BeyondCards() {
           <Link href={c.href} className="group block h-full">
             <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-brand-line bg-white shadow-soft transition duration-300 ease-out-expo hover:-translate-y-1.5 hover:shadow-lift">
               <div
-                className="relative h-52 overflow-hidden"
-                style={{ background: c.grad }}
+                className="relative flex h-56 items-center justify-center overflow-hidden"
+                style={{ background: c.bg }}
               >
-                <div
-                  className="dot-grid-light absolute inset-0 opacity-40"
-                  aria-hidden
+                <Illustration
+                  name={c.ill}
+                  className="h-[88%] transition-transform duration-500 ease-out-expo group-hover:scale-105 group-hover:-rotate-1"
                 />
-                {c.scene}
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="font-heading text-xl font-semibold text-brand-ink">

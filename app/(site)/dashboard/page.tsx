@@ -1,16 +1,17 @@
-import { AssessIcon, BankIcon, DocIcon, DocStackIcon, GlobeIcon, LcIcon, NetworkIcon, PortalIcon, ReceiptIcon, ShipIcon, WalletIcon } from "@/components/platform/icons";
+import {
+  AssessIcon,
+  BankIcon,
+  DocIcon,
+  DocStackIcon,
+  GlobeIcon,
+  LcIcon,
+  NetworkIcon,
+  ShipIcon,
+  WalletIcon,
+} from "@/components/platform/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Banknote,
-  Building2,
-  Globe2,
-  Landmark,
-  Network,
-  FileText,
-  Ship,
-  Wallet,
-} from "lucide-react";
+
 import { DashboardHero } from "@/components/platform/heroes-core";
 import { StickyStory } from "@/components/platform/story";
 import { BrowserFrame, Img } from "@/components/platform/frames";
@@ -50,7 +51,12 @@ export default function DashboardPage() {
               text: "Buyers, suppliers and logistics partners summarised the moment you log in.",
               shot: shots.dashboard,
               focus: 0,
-              points: ["Total network", "Buyers", "Suppliers", "Logistics partners"],
+              points: [
+                "Total network",
+                "Buyers",
+                "Suppliers",
+                "Logistics partners",
+              ],
             },
             {
               id: "applications",
@@ -59,7 +65,10 @@ export default function DashboardPage() {
               text: "Application type, applicant, documents and status in one table.",
               shot: shots.dashboard,
               focus: 30,
-              points: ["In review, approved or rejected", "Documents attached to each application"],
+              points: [
+                "In review, approved or rejected",
+                "Documents attached to each application",
+              ],
             },
             {
               id: "accounts",
@@ -68,7 +77,10 @@ export default function DashboardPage() {
               text: "Linked bank accounts in view. Shared documents stay in your own Google Drive.",
               shot: shots.dashboard,
               focus: 100,
-              points: ["Linked bank accounts", "Files stored in your Google Drive"],
+              points: [
+                "Linked bank accounts",
+                "Files stored in your Google Drive",
+              ],
             },
           ]}
         />
@@ -105,14 +117,18 @@ export default function DashboardPage() {
               <Img shot={shots.login} />
             </BrowserFrame>
             <p className="mt-4 text-sm font-semibold text-brand-ink">Sign in</p>
-            <p className="text-sm text-brand-slate">Password login or OTP login.</p>
+            <p className="text-sm text-brand-slate">
+              Password login or OTP login.
+            </p>
           </div>
           <div>
             <BrowserFrame url="dashboard.rbktradexchange.com/auth/sign-up">
               <Img shot={shots.signup} />
             </BrowserFrame>
             <p className="mt-4 text-sm font-semibold text-brand-ink">Sign up</p>
-            <p className="text-sm text-brand-slate">Business, user details, security.</p>
+            <p className="text-sm text-brand-slate">
+              Business, user details, security.
+            </p>
           </div>
         </div>
         <div className="mt-10 flex flex-wrap gap-3">

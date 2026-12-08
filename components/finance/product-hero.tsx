@@ -46,7 +46,7 @@ export function ProductHero({
   const cur = subs[i];
 
   return (
-    <section className="relative overflow-hidden" style={{ background: `linear-gradient(160deg, ${accent}1f 0%, #ffffff 58%)` }}>
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid absolute inset-0 opacity-60" aria-hidden />
       <div className="aurora-blob -right-16 top-0 h-96 w-96" style={{ background: `${accent}2e` }} aria-hidden />
       <div className={cn("relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:px-8", heroPad)}>

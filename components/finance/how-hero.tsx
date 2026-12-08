@@ -37,7 +37,7 @@ export function HowHero({
   }, [n]);
 
   return (
-    <section className="relative overflow-hidden bg-brand-paper">
+    <section className="hero-unified relative overflow-hidden">
       <div
         className="grid-lines-light absolute inset-0 opacity-60"
         aria-hidden

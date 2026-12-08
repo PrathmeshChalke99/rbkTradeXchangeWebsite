@@ -14,10 +14,12 @@ import { NetworkGraph } from "@/components/pages/network-graph";
 import { AIDocumentIntelligence } from "@/components/site/ai-document-intelligence";
 import { LCDiscrepancy } from "@/components/site/lc-discrepancy";
 import { AIClientAssessment } from "@/components/site/ai-client-assessment";
+import { QuotationDetail } from "@/components/site/quotation-detail";
+import { ReportDemo } from "@/components/platform/report-demo";
+import { Band, BandHeading } from "@/components/platform/blocks";
 import { ResponsibleAI } from "@/components/site/responsible-ai";
 import DocumentsPage from "../../documents/page";
 
-export const dynamicParams = false;
 export const generateStaticParams = () =>
   modules.map((m) => ({ slug: m.slug }));
 export function generateMetadata({
@@ -215,7 +217,19 @@ export default function ModulePage({ params }: { params: { slug: string } }) {
               </div>
             </>
           )}
-          {m.embed === "quotes" && <AIClientAssessment />}
+          {m.embed === "quotes" && (
+            <>
+              <QuotationDetail />
+              <Band tone="paper" id="ai-assessment">
+                <BandHeading
+                    eyebrow="AI Client Assessment"
+                    title="Check how well you fit, before lenders reply."
+                    text="Upload your KYC and financial documents. The AI reads them, scores the ratios and drafts an eligibility report. It is an estimate, not a loan approval."
+                  />
+                <ReportDemo variant="assessment" />
+              </Band>
+            </>
+          )}
           {m.slug === "responsible-ai" && <ResponsibleAI />}
           <ModuleExtras slug={m.slug} />
 

@@ -48,15 +48,7 @@ function MiniDoc({
 
 export function TradeAIHero() {
   return (
-    <section className="relative overflow-hidden bg-[#0b0b2e] text-white">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(55% 50% at 85% 15%, rgba(76,95,213,0.5), transparent 70%), radial-gradient(40% 45% at 10% 95%, rgba(250,127,99,0.2), transparent 70%)",
-        }}
-        aria-hidden
-      />
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid-light absolute inset-0 opacity-30" aria-hidden />
       <div
         className={cn(
@@ -65,12 +57,11 @@ export function TradeAIHero() {
         )}
       >
         <HeroCopy
-          dark
           eyebrow="TradeAI"
           title={
             <>
               Upload a purchase order.{" "}
-              <span className="gradient-text-light">Get your documents.</span>
+              <span className="gradient-text">Get your documents.</span>
             </>
           }
           text="Your AI-powered trade documentation and risk analysis assistant. It generates documents and flags mismatches before they cost you."
@@ -127,7 +118,7 @@ export function TradeAIHero() {
             </div>
           </div>
           <div className="relative mt-8">
-            <BrowserFrame dark url="dashboard.rbktradexchange.com">
+            <BrowserFrame url="dashboard.rbktradexchange.com">
               <PanShot
                 shot={shots.tradeFlow}
                 aspect={2.2}
@@ -154,7 +145,7 @@ const lcFlags: { t: string; cls: string; d: number }[] = [
 
 export function LCHero() {
   return (
-    <section className="relative overflow-hidden bg-[#fff6f6]">
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid absolute inset-0 opacity-60" aria-hidden />
       <div
         className="aurora-blob right-0 top-0 h-96 w-96 bg-rose-300/25"
@@ -234,7 +225,7 @@ export function AssessmentHero() {
     return () => clearInterval(t);
   }, []);
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#06382f] via-[#0b5d52] to-[#0f9a8a] text-white">
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid-light absolute inset-0 opacity-30" aria-hidden />
       <div
         className={cn(
@@ -243,12 +234,11 @@ export function AssessmentHero() {
         )}
       >
         <HeroCopy
-          dark
           eyebrow="Client Assessment"
           title={
             <>
               Know where you stand{" "}
-              <span className="gradient-text-light">before you apply.</span>
+              <span className="gradient-text">before you apply.</span>
             </>
           }
           text="Upload your KYC and financial documents and run an eligibility assessment. It is a readiness check, not a lending decision."
@@ -256,8 +246,8 @@ export function AssessmentHero() {
           secondary={{ label: "Talk to our team", href: "/contact" }}
         />
         <div className="relative">
-          <div className="rounded-3xl border border-white/15 bg-white/10 p-3 backdrop-blur">
-            <BrowserFrame dark url="dashboard.rbktradexchange.com">
+          <div className="rounded-3xl border border-brand-line bg-white/70 p-3 shadow-lift backdrop-blur">
+            <BrowserFrame url="dashboard.rbktradexchange.com">
               <Img shot={shots.assessment} priority />
             </BrowserFrame>
           </div>
@@ -296,7 +286,7 @@ export type DocTile = {
 
 export function DocMgmtHero({ docs }: { docs: DocTile[] }) {
   return (
-    <section className="relative overflow-hidden bg-brand-paper">
+    <section className="hero-unified relative overflow-hidden">
       <div
         className="grid-lines-light absolute inset-0 opacity-60"
         aria-hidden

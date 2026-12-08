@@ -170,7 +170,7 @@ function Glass({
       <motion.div
         animate={{ y: [0, -9, 0] }}
         transition={{ duration: 5 + delay * 2, repeat: Infinity, ease: "easeInOut" }}
-        className="rounded-2xl border border-white/15 bg-white/10 p-3.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md"
+        className="rounded-2xl border border-white bg-white/95 p-3.5 shadow-lift backdrop-blur-md"
       >
         {children}
       </motion.div>
@@ -180,7 +180,7 @@ function Glass({
 
 export function ShipHero() {
   return (
-    <section className="hero-night relative overflow-hidden text-white">
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid-light absolute inset-0 opacity-30" aria-hidden />
       <div className="aurora-blob -right-24 top-0 h-[28rem] w-[28rem] bg-brand-sky/25" aria-hidden />
       <div className="aurora-blob -left-24 bottom-0 h-80 w-80 bg-[#FA7F63]/15" aria-hidden />
@@ -192,12 +192,11 @@ export function ShipHero() {
         )}
       >
         <HeroCopy
-          dark
           eyebrow="Shipment Tracking"
           title={
             <>
               Know where every container{" "}
-              <span className="gradient-text-light">is, right now.</span>
+              <span className="gradient-text">is, right now.</span>
             </>
           }
           text="Track by container, bill of lading or booking number. See the route, the vessel and every milestone to delivery."
@@ -222,32 +221,32 @@ export function ShipHero() {
           </div>
 
           <Glass className="-left-6 top-[14%]" delay={0}>
-            <p className="font-mono text-[9.5px] uppercase tracking-widest text-white/60">Container · sample</p>
-            <p className="mt-0.5 text-sm font-semibold text-white">MSKU 4562178</p>
-            <div className="mt-2 h-1.5 w-44 overflow-hidden rounded-full bg-white/15">
+            <p className="font-mono text-[9.5px] uppercase tracking-widest text-brand-slate">Container · sample</p>
+            <p className="mt-0.5 text-sm font-semibold text-brand-ink">MSKU 4562178</p>
+            <div className="mt-2 h-1.5 w-44 overflow-hidden rounded-full bg-brand-line">
               <motion.span
                 className="block h-full rounded-full bg-gradient-to-r from-[#FA7F63] to-[#ffb199]"
                 animate={{ width: ["10%", "78%", "78%", "10%"] }}
                 transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
               />
             </div>
-            <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-white/75">
+            <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-brand-slate">
               <Ship className="h-3 w-3 text-[#FA7F63]" /> In transit
             </p>
           </Glass>
 
           <Glass className="-right-4 top-[40%]" delay={0.3}>
-            <p className="font-mono text-[9.5px] uppercase tracking-widest text-white/60">B/L · sample</p>
-            <p className="mt-0.5 text-sm font-semibold text-white">RBKIN24001234</p>
-            <p className="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
+            <p className="font-mono text-[9.5px] uppercase tracking-widest text-brand-slate">B/L · sample</p>
+            <p className="mt-0.5 text-sm font-semibold text-brand-ink">RBKIN24001234</p>
+            <p className="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600">
               <Check className="h-3.5 w-3.5" /> Discharged
             </p>
           </Glass>
 
           <Glass className="bottom-[6%] left-[6%]" delay={0.6}>
-            <p className="font-mono text-[9.5px] uppercase tracking-widest text-white/60">Booking · sample</p>
-            <p className="mt-0.5 text-sm font-semibold text-white">7745123890</p>
-            <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-white/75">
+            <p className="font-mono text-[9.5px] uppercase tracking-widest text-brand-slate">Booking · sample</p>
+            <p className="mt-0.5 text-sm font-semibold text-brand-ink">7745123890</p>
+            <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-brand-slate">
               <Anchor className="h-3 w-3 text-[#7fd3ff]" />
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7fd3ff] opacity-70" />

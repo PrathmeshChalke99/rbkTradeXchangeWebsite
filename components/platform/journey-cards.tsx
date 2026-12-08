@@ -4,6 +4,7 @@ import type { AnyIcon } from "./icons";
 import type { Shot } from "@/lib/platform-assets";
 import { BrowserFrame, FocusShot } from "./frames";
 import { GlossIcon } from "./gloss-icon";
+import { Illustration, type IllName } from "./illustrations";
 
 export function ShotCard({
   shot,
@@ -49,6 +50,7 @@ export function ShotCard({
 
 export function AudienceCard({
   icon,
+  ill,
   tint,
   title,
   text,
@@ -58,6 +60,7 @@ export function AudienceCard({
   total,
 }: {
   icon: AnyIcon;
+  ill?: IllName;
   tint: string;
   title: string;
   text: string;
@@ -67,31 +70,35 @@ export function AudienceCard({
   total: number;
 }) {
   return (
-    <div className="relative w-full overflow-hidden rounded-[2rem] border border-brand-line bg-white p-8 shadow-lift sm:p-9">
+    <div className="relative w-full overflow-hidden rounded-3xl border border-brand-line bg-white p-6 shadow-lift sm:p-7">
       <span
         aria-hidden
-        className="absolute -right-6 -top-10 font-heading text-[10rem] font-semibold leading-none text-[#022350]/[0.05]"
+        className="absolute -right-4 -top-6 font-heading text-[6.5rem] font-semibold leading-none text-[#022350]/[0.05]"
       >
         {String(n).padStart(2, "0")}
       </span>
-      <GlossIcon icon={icon} tint={tint} size="lg" className="relative" />
-      <p className="relative mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C9482A]">
+      {ill ? (
+        <Illustration name={ill} className="relative -ml-2 h-24 w-24" />
+      ) : (
+        <GlossIcon icon={icon} tint={tint} size="lg" className="relative" />
+      )}
+      <p className="relative mt-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#C9482A]">
         Audience {n} of {total}
       </p>
-      <h3 className="relative mt-2 text-3xl font-semibold text-[#022350]">
+      <h3 className="relative mt-1.5 text-2xl font-semibold text-[#022350]">
         {title}
       </h3>
-      <p className="relative mt-4 max-w-md text-base leading-relaxed text-brand-slate">
+      <p className="relative mt-3 max-w-md text-sm leading-relaxed text-brand-slate">
         {text}
       </p>
-      <ul className="relative mt-5 flex flex-wrap gap-2">
+      <ul className="relative mt-4 flex flex-wrap gap-2">
         {chips.map((c) => (
           <li key={c} className="chip">
             {c}
           </li>
         ))}
       </ul>
-      <Link href={href} className="link-arrow relative mt-6">
+      <Link href={href} className="link-arrow relative mt-5">
         Explore solutions <ArrowRight className="h-4 w-4" />
       </Link>
       <span

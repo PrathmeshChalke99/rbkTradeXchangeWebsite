@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { SIGNUP_URL } from "@/lib/platform-assets";
 import { GlossIcon } from "./gloss-icon";
 import { Spot } from "./spot";
+import { BandGlow, HeadingBar } from "./motion-bits";
 
 type Cta = { label: string; href: string };
 
@@ -111,6 +112,7 @@ export function Band({
         className,
       )}
     >
+      <BandGlow tone={tone} />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {children}
       </div>
@@ -154,6 +156,7 @@ export function BandHeading({
       >
         {title}
       </h2>
+      <HeadingBar center={center} dark={dark} />
       {text && (
         <p
           className={cn(

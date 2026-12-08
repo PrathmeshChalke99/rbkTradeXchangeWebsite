@@ -41,7 +41,8 @@ export function GlossIcon({
       className={cn(
         "inline-flex shrink-0 items-center justify-center transition-all duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:scale-110",
         sizes[size],
-        "text-[color:var(--gi)] group-hover:text-[#f97316]",
+        "text-[color:var(--gi)]",
+        (size === "sm" || size === "md") && "group-hover:text-[#f97316]",
         className,
       )}
       style={{

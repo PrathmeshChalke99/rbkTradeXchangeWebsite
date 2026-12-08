@@ -12,6 +12,7 @@ import {
   Info,
 } from "lucide-react";
 import { SectionHeading } from "@/components/site/section-heading";
+import { TradeAIBot } from "@/components/platform/tradeai-bot";
 import { lenderAssessmentNodes } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -194,6 +195,13 @@ export function AIClientAssessment() {
           </div>
 
           <div className="space-y-4">
+            <div className="flex items-end gap-2">
+              <TradeAIBot
+                className="h-36 shrink-0 sm:h-44"
+                greeting={assessing ? "Checking each lender…" : "Let’s check your lender fit"}
+                bubbleClassName="left-full ml-3 top-[12%] w-max !rounded-br-2xl !rounded-bl-sm"
+              />
+            </div>
             <div className="rounded-xl border border-brand-paleblue bg-white/90 p-5">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">

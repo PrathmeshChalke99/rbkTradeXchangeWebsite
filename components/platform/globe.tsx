@@ -288,9 +288,9 @@ export function Globe({
       const t = (now - start) / 1000;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      const R = Math.min(w, h) * 0.38;
+      const R = Math.min(w, h) * 0.34;
       const cx = w / 2;
-      const cy = h * 0.54;
+      const cy = h * 0.5;
       // keep the hub facing the viewer, sway slowly either side
       const rotLon = hub.lon + Math.sin(t * 0.2) * 55 + (reduce ? 0 : t * 1.5);
       const tilt = 18;

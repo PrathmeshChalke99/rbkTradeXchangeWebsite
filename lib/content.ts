@@ -802,16 +802,16 @@ export const modules: Module[] = [
     intro:
       "Participating lenders review your application independently and respond with quotations. Track every response, compare terms and accept or reject on your own timeline.",
     highlights: [
-      "Quotation dashboard with live status",
-      "Accept or reject actions",
+      "Active quotations with amount and valid-till date",
+      "Full cost breakdown: benchmark, discounting interest and charges",
+      "Accept or reject each quote, with no obligation",
       "Estimated application-to-lender fit",
-      "Full application timeline",
     ],
     steps: [
-      "Submit your application",
-      "Lenders review independently",
-      "Compare quotation terms",
-      "Accept the offer that fits",
+      "Submit your finance application",
+      "Participating lenders review independently",
+      "Open each quote and compare the total cost",
+      "Accept the quote that fits, reject the rest",
     ],
   },
   {
@@ -996,7 +996,7 @@ export const eDocs: EDoc[] = [
     bg: "#eceffb",
     short: "A detailed breakdown of what is in each package.",
     usedWhen:
-      "Accompanies the shipment so customs, carriers and buyers can verify contents.",
+      "Accompanies the shipment so customs, ca    .rriers and buyers can verify contents.",
     fields: [
       "Invoice and PO references",
       "Package counts and types",
@@ -1248,7 +1248,6 @@ const MP: Record<string, string> = {
   "ai-document-analysis": P.analyticsTablet,
   "business-finance": P.financialDistrict,
   "network-management": P.portXiamen,
-  "lender-quotations": P.suitsWindow,
   "e-docs-studio": P.chartNotes,
   "responsible-ai": P.londonOffice,
 };

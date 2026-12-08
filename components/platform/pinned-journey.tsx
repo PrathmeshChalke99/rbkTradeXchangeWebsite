@@ -145,11 +145,14 @@ export function PinnedJourney({
       <div
         ref={ref}
         style={{
-          height: `calc(100vh + ${(n - 1) * perStep}vh)`,
+          height: `calc(min(100vh, 42rem) + ${(n - 1) * perStep}vh)`,
         }}
         className={cn("relative hidden", !reduce && "lg:block")}
       >
-        <div className="sticky top-0 h-screen overflow-hidden">
+        <div
+          className="sticky h-[min(100vh,42rem)] overflow-hidden"
+          style={{ top: "calc((100vh - min(100vh, 42rem)) / 2)" }}
+        >
           <motion.div
             aria-hidden
             style={{

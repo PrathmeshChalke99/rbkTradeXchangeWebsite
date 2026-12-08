@@ -11,8 +11,6 @@ export const webinar = {
   /** fee in INR (shown on the page; the amount itself is set on your Cashfree Payment Form) */
   fee: 99,
   currency: "INR",
-  /** used only by the optional /api/webinar routes */
-  orderPrefix: "RBKWEB",
   /** Your Cashfree Payment Form link (Cashfree dashboard > Payment Forms). Set NEXT_PUBLIC_CASHFREE_FORM_URL. */
   paymentFormUrl: process.env.NEXT_PUBLIC_CASHFREE_FORM_URL ?? "",
 } as const;

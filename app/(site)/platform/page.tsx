@@ -6,6 +6,7 @@ import { Band, BandHeading, ClosingCta } from "@/components/platform/blocks";
 import { ModuleBento } from "@/components/pages/module-bento";
 import { StepsTimeline } from "@/components/pages/steps-timeline";
 import { RevealGroup, RevealItem } from "@/components/pages/reveal";
+import { QuotationSection } from "@/components/platform/quotation-section";
 import { shots } from "@/lib/platform-assets";
 
 export const metadata: Metadata = {
@@ -144,7 +145,10 @@ export default function PlatformPage() {
         </RevealGroup>
       </Band>
 
-      <Band tone="white">
+      <QuotationSection />
+
+
+      <Band tone="paper">
         <BandHeading
           eyebrow="Modules"
           title="Explore each module."
@@ -153,7 +157,7 @@ export default function PlatformPage() {
         <ModuleBento />
       </Band>
 
-      <Band tone="paper">
+      <Band tone="white">
         <BandHeading eyebrow="Workflow" title="How the modules connect." />
         <StepsTimeline />
       </Band>

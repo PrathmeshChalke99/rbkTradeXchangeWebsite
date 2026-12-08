@@ -138,12 +138,7 @@ export function DocPageHero({
   fieldCount: number;
 }) {
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{
-        background: `linear-gradient(160deg, ${accent}1f 0%, #ffffff 55%)`,
-      }}
-    >
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid absolute inset-0 opacity-60" aria-hidden />
       <div
         className="aurora-blob -right-16 top-0 h-96 w-96"
@@ -235,7 +230,7 @@ export function DocsIndexHero({
   docs: { slug: string; name: string; label: string; accent: string }[];
 }) {
   return (
-    <section className="relative overflow-hidden bg-brand-paper">
+    <section className="hero-unified relative overflow-hidden">
       <div
         className="grid-lines-light absolute inset-0 opacity-60"
         aria-hidden

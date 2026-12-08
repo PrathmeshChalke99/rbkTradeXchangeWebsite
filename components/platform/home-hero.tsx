@@ -2,7 +2,11 @@
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { shots } from "@/lib/platform-assets";
 import { BrowserFrame, FloatTag, PanShot } from "./frames";
@@ -15,6 +19,42 @@ import { cn } from "@/lib/utils";
 const DURATION = 12000;
 const ease = [0.16, 1, 0.3, 1] as const;
 
+/** Home hero backdrop: the global-trade artwork, drifting slowly, with a white fade for the text side. */
+function GlobalBackdrop() {
+  const reduce = useReducedMotion();
+  return (
+    <div className="pointer-events-none absolute inset-0" aria-hidden>
+      <motion.img
+        src="/images/home/hero-global-trade.webp"
+        alt=""
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+        initial={{ scale: 1.06, opacity: 0 }}
+        animate={
+          reduce
+            ? { scale: 1, opacity: 1 }
+            : { scale: [1.06, 1.1, 1.06], opacity: 1 }
+        }
+        transition={{
+          opacity: { duration: 1.2 },
+          scale: { duration: 28, repeat: Infinity, ease: "easeInOut" },
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-white/70 via-white/35 via-[38%] to-transparent to-[62%]" />
+      <div className="absolute inset-0 bg-white/55 lg:hidden" />
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" />
+      {!reduce && (
+        <motion.span
+          className="absolute -top-1/4 bottom-0 w-1/5 -skew-x-12 bg-gradient-to-r from-transparent via-white/50 to-transparent"
+          initial={{ left: "-25%" }}
+          animate={{ left: "125%" }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", repeatDelay: 4 }}
+        />
+      )}
+    </div>
+  );
+}
+
 function Collage() {
   return (
     <div className="relative mx-auto w-full max-w-[36rem] [perspective:1600px]">
@@ -23,35 +63,19 @@ function Collage() {
         style={{ transform: "rotateY(-7deg)", transformStyle: "preserve-3d" }}
       >
         <BrowserFrame className="shadow-[0_50px_90px_-40px_rgba(2,35,80,0.55)]">
-          <PanShot
-            shot={shots.tradeFlow}
-            aspect={1.25}
-            duration={26}
-            start={11}
-            priority
-          />
+          <PanShot shot={shots.tradeFlow} aspect={1.25} duration={26} start={11} priority />
         </BrowserFrame>
-        <div
-          className="absolute -bottom-8 -left-5 hidden w-[56%] sm:block"
-          style={{ transform: "translateZ(60px)" }}
-        >
+        <div className="absolute -bottom-8 -left-5 hidden w-[56%] sm:block" style={{ transform: "translateZ(60px)" }}>
           <BrowserFrame>
             <PanShot shot={shots.dashboard} aspect={1.4} duration={20} />
           </BrowserFrame>
         </div>
-        <div
-          className="absolute -right-4 -top-7 hidden w-[42%] md:block"
-          style={{ transform: "translateZ(40px)" }}
-        >
+        <div className="absolute -right-4 -top-7 hidden w-[42%] md:block" style={{ transform: "translateZ(40px)" }}>
           <BrowserFrame>
             <PanShot shot={shots.lc} aspect={1.5} />
           </BrowserFrame>
         </div>
-        <FloatTag
-          tone="coral"
-          className="-right-2 bottom-20 hidden lg:inline-flex"
-          delay={0.8}
-        >
+        <FloatTag tone="coral" className="-right-2 bottom-20 hidden lg:inline-flex" delay={0.8}>
           Real platform screens
         </FloatTag>
       </div>
@@ -109,7 +133,7 @@ function TradeScene() {
         ))}
       </ol>
       <FloatTag tone="coral" className="-right-2 -top-3" delay={0.6}>
-        TradeAI flags mismatches
+        TEXA flags mismatches
       </FloatTag>
     </div>
   );
@@ -202,7 +226,7 @@ const slides: Slide[] = [
       "Trade finance",
       "Supply chain finance",
       "Corporate finance",
-      "TradeAI",
+      "TEXA",
     ],
     cta: { label: "Explore the platform", href: "/platform" },
     cta2: { label: "Explore finance", href: "/finance" },
@@ -234,8 +258,8 @@ const slides: Slide[] = [
   },
   {
     id: "trade",
-    tab: "Trade Portal & TradeAI",
-    eyebrow: "Trade Portal & TradeAI",
+    tab: "Trade Portal & TEXA",
+    eyebrow: "Trade Portal & TEXA",
     title: (
       <>
         Manage your entire trade journey on{" "}
@@ -245,7 +269,7 @@ const slides: Slide[] = [
     text: "Orders, documents and checks in one portal, with an AI assistant that flags discrepancies early.",
     chips: ["Trade portal", "AI documentation", "LC analysis", "Risk analysis"],
     cta: { label: "Explore the trade portal", href: "/trade-management" },
-    cta2: { label: "Meet TradeAI", href: "/trade-management/tradeai" },
+    cta2: { label: "Meet TEXA", href: "/trade-management/tradeai" },
     glow: "bg-brand-sky/20",
     visual: <TradeScene />,
   },
@@ -383,14 +407,17 @@ export function HomeHero() {
 
   return (
     <section
-      className="relative overflow-hidden bg-white"
+      className="hero-unified relative overflow-hidden"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       aria-roledescription="carousel"
       aria-label="Our services"
     >
-      <div
-        className="grid-lines-light absolute inset-0 opacity-50"
+      <GlobalBackdrop />
+      <motion.span
+        className="pointer-events-none absolute left-[-10%] top-[10%] h-[26rem] w-[26rem] rounded-full bg-brand-blue/10 blur-3xl"
+        animate={reduce ? undefined : { x: [0, 60, 0], y: [0, 30, 0] }}
+        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden
       />
       <AnimatePresence mode="wait">
@@ -468,7 +495,7 @@ export function HomeHero() {
                 aria-live="polite"
               >
                 <span className="eyebrow">{s.eyebrow}</span>
-                <h1 className="mt-4 text-display-sm font-semibold text-brand-ink">
+                <h1 className="hero-shimmer mt-4 text-display-sm font-semibold text-brand-ink lg:!text-[3.6rem] lg:!leading-[1.05]">
                   {s.title}
                 </h1>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-brand-slate sm:text-lg">

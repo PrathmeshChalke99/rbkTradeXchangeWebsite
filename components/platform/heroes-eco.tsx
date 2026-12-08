@@ -30,7 +30,7 @@ export function NetworkHero() {
     return () => clearInterval(t);
   }, []);
   return (
-    <section className="hero-night relative overflow-hidden text-white">
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid-light absolute inset-0 opacity-30" aria-hidden />
       <div
         className={cn(
@@ -39,12 +39,11 @@ export function NetworkHero() {
         )}
       >
         <HeroCopy
-          dark
           eyebrow="Business Network"
           title={
             <>
               Connect with buyers, suppliers and{" "}
-              <span className="gradient-text-light">business partners.</span>
+              <span className="gradient-text">business partners.</span>
             </>
           }
           text="Business growth depends on the right connections. Manage your trade relationships and discover new opportunities."
@@ -60,8 +59,8 @@ export function NetworkHero() {
             className="relative mx-auto aspect-square w-[78%] max-w-[26rem]"
             aria-hidden
           >
-            <div className="absolute inset-0 rounded-full border border-dashed border-white/20" />
-            <div className="absolute inset-[16%] rounded-full border border-dashed border-white/15" />
+            <div className="absolute inset-0 rounded-full border border-dashed border-brand-navy/25" />
+            <div className="absolute inset-[16%] rounded-full border border-dashed border-brand-navy/15" />
             <div className="spin-slow absolute inset-0" style={rot(40)}>
               {orbiters.map((o, idx) => {
                 const a = (idx / orbiters.length) * Math.PI * 2;
@@ -75,7 +74,7 @@ export function NetworkHero() {
                     }}
                   >
                     <span className="spin-slow-rev block" style={rot(40)}>
-                      <span className="block whitespace-nowrap rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold backdrop-blur">
+                      <span className="block whitespace-nowrap rounded-full border border-brand-line bg-white px-3 py-1.5 text-[11px] font-semibold text-brand-ink shadow-soft">
                         {o}
                       </span>
                     </span>
@@ -91,7 +90,7 @@ export function NetworkHero() {
           </div>
 
           <div className="relative -mt-10 ml-auto w-[88%] sm:-mt-16">
-            <BrowserFrame dark url="dashboard.rbktradexchange.com">
+            <BrowserFrame url="dashboard.rbktradexchange.com">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={i}
@@ -118,7 +117,7 @@ const ccy = ["$", "€", "£", "¥", "د.إ"];
 
 export function PayHero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#04213f] via-[#073b5c] to-[#0b6e8a] text-white">
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid-light absolute inset-0 opacity-30" aria-hidden />
 
       <div
@@ -133,12 +132,11 @@ export function PayHero() {
         )}
       >
         <HeroCopy
-          dark
           eyebrow="RBK Pay"
           title={
             <>
               Receive international payments{" "}
-              <span className="gradient-text-light">in India.</span>
+              <span className="gradient-text">in India.</span>
             </>
           }
           text="Cross-border collections for exporters, with multicurrency capabilities and transparent FX and banking charges."
@@ -146,7 +144,7 @@ export function PayHero() {
           secondary={{ label: "Talk to our team", href: "/contact" }}
         />
 
-        <div className="relative mx-auto w-full max-w-xl rounded-[2rem] border border-white/15 bg-white/5 p-6 backdrop-blur sm:p-8">
+        <div className="relative mx-auto w-full max-w-xl rounded-[2rem] border border-brand-line bg-white p-6 shadow-lift sm:p-8">
           <svg
             viewBox="0 0 520 300"
             className="h-auto w-full"
@@ -164,7 +162,7 @@ export function PayHero() {
                   <path
                     d={d}
                     fill="none"
-                    stroke="#fff"
+                    stroke="#1d5fd6"
                     strokeOpacity="0.15"
                     strokeWidth="1.5"
                   />
@@ -172,7 +170,7 @@ export function PayHero() {
                   <path
                     d={d}
                     fill="none"
-                    stroke="#FDB9A8"
+                    stroke="#FA7F63"
                     strokeWidth="1.8"
                     className="flow-dash"
                   />
@@ -191,17 +189,16 @@ export function PayHero() {
                     cx="48"
                     cy={y}
                     r="22"
-                    fill="#fff"
-                    fillOpacity="0.1"
-                    stroke="#fff"
-                    strokeOpacity="0.4"
+                    fill="#eef3fc"
+                    stroke="#1d5fd6"
+                    strokeOpacity="0.35"
                   />
 
                   <text
                     x="48"
                     y={y + 5}
                     textAnchor="middle"
-                    className="fill-white text-[15px] font-bold"
+                    className="fill-brand-ink text-[15px] font-bold"
                   >
                     {c}
                   </text>
@@ -213,22 +210,21 @@ export function PayHero() {
               cx="415"
               cy="150"
               r="55"
-              fill="#2D657F"
-              fillOpacity="0.1"
-              stroke="#fff"
-              strokeOpacity="0.4"
+              fill="#eef3fc"
+              stroke="#1d5fd6"
+              strokeOpacity="0.35"
             />
             <text
               x="415"
               y="168"
               textAnchor="middle"
-              className="fill-[#fff] text-[56px] font-bold"
+              className="fill-brand-blue text-[56px] font-bold"
             >
               ₹
             </text>
           </svg>
 
-          <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-widest text-white/50">
+          <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-widest text-brand-slate/70">
             Illustrative flow
           </p>
         </div>
@@ -239,7 +235,7 @@ export function PayHero() {
 
 export function EximHero() {
   return (
-    <section className="relative overflow-hidden bg-[#fbf7f2]">
+    <section className="hero-unified relative overflow-hidden">
       <div className="dot-grid absolute inset-0 opacity-60" aria-hidden />
       <div
         className={cn(

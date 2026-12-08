@@ -45,7 +45,7 @@ export function PageHero({
 }) {
   const hasImage = !!image;
   return (
-    <section className="relative overflow-hidden border-b border-brand-line bg-white">
+    <section className="hero-unified relative overflow-hidden border-b border-brand-line">
       {}
       <div
         className="grid-lines-light absolute inset-0 opacity-40"

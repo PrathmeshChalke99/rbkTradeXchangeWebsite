@@ -10,7 +10,6 @@ import { ResourceGrid } from '@/components/pages/resource-grid';
 import { CtaBanner } from '@/components/pages/cta-banner';
 import { Reveal } from '@/components/pages/reveal';
 
-export const dynamicParams = false;
 export const generateStaticParams = () => resources.map((r) => ({ slug: r.slug }));
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const a = getArticle(params.slug);

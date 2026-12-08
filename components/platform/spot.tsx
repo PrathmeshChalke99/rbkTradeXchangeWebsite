@@ -28,7 +28,7 @@ export function Spot({
         "group relative h-full overflow-hidden rounded-2xl border transition duration-300 ease-out-expo hover:-translate-y-1",
         dark
           ? "border-white/10 bg-white/[0.04] hover:border-[#FA7F63]/50 hover:bg-white/[0.07]"
-          : "border-brand-line bg-white shadow-soft hover:border-brand-accent/50 hover:shadow-lift",
+          : "border-brand-line bg-white shadow-soft hover:border-brand-blue/25 hover:shadow-lift",
         className,
       )}
     >
@@ -38,12 +38,12 @@ export function Spot({
         style={{
           background: dark
             ? "radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(250,127,99,0.16), transparent 60%)"
-            : "radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(250,127,99,0.14), transparent 60%)",
+            : "radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(29,95,214,0.07), transparent 60%)",
         }}
       />
       <span
         aria-hidden
-        className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#FA7F63] to-brand-sky transition-transform duration-500 ease-out-expo group-hover:scale-x-100"
+        className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-brand-blue to-brand-sky transition-transform duration-500 ease-out-expo group-hover:scale-x-100"
       />
       {children}
     </div>
