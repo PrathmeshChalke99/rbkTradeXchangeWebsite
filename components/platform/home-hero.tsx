@@ -25,7 +25,7 @@ function GlobalBackdrop() {
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden>
       <motion.img
-        src="/images/home/hero-global-trade.webp"
+        src="/images/home/hero-global-trade.png"
         alt=""
         fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover object-center"
