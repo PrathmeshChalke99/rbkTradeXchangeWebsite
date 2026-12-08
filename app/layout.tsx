@@ -25,8 +25,14 @@ export const metadata: Metadata = {
     'bill of lading',
     'India trade finance',
   ],
-  openGraph: { title, description, type: 'website', siteName: 'RBK TradeXchange' },
-  twitter: { card: 'summary_large_image', title, description },
+  openGraph: {
+    title,
+    description,
+    type: 'website',
+    siteName: 'RBK TradeXchange',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'RBK TradeXchange' }],
+  },
+  twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
   themeColor: '#050f24',
 };
 
