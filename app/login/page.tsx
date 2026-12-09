@@ -72,7 +72,7 @@ export default function LoginPage() {
         </p>
         <p className="mt-8 border-t border-brand-line pt-6 text-center text-sm text-brand-slate">
           New to RBK TradeXchange?{' '}
-          <Link href="/signup" className="font-semibold text-brand-blue hover:underline">Create an account</Link>
+          <Link href="https://dashboard.rbktradexchange.com/auth/sign-up" className="font-semibold text-brand-blue hover:underline">Create an account</Link>
         </p>
       </div>
     </AuthShell>

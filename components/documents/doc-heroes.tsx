@@ -167,7 +167,7 @@ export function DocPageHero({
             title={name}
             text={`${short} ${usedWhen}`}
             primary={{ label: "See how it is made", href: "#preview" }}
-            secondary={{ label: "Use in the portal", href: "/signup" }}
+            secondary={{ label: "Use in the portal", href: "https://dashboard.rbktradexchange.com/auth/sign-up" }}
           />
           <motion.ul
             initial={{ opacity: 0 }}
@@ -270,7 +270,7 @@ export function DocsIndexHero({
             }
             text="Six formats for the documents behind every trade. Pick one and watch TradeAI build it from a purchase order."
             primary={{ label: "Choose a format", href: "#formats" }}
-            secondary={{ label: "Create account", href: "/signup" }}
+            secondary={{ label: "Create account", href: "https://dashboard.rbktradexchange.com/auth/sign-up" }}
           />
           <DocFan docs={docs} />
         </div>

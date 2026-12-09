@@ -3,70 +3,66 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { Check, ArrowRight } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { SectionHeading } from "@/components/site/section-heading";
+import { SIGNUP_URL } from "@/lib/platform-assets";
 import { cn } from "@/lib/utils";
+
+type Billing = "half" | "year";
 
 const plans = [
   {
-    name: "Starter",
-    description: "Essential tools for small import-export businesses",
-    monthly: 999,
-    annual: 9990,
-    color: "#1d5fd6",
-    bg: "#e2ecfa",
+    name: "Basic",
+    description:
+      "Manual, cloud-based trade documentation with ready document formats.",
+    price: { half: 9000, year: 12000 },
     features: [
-      "Trade document management",
-      "Basic AI document analysis",
-      "Up to 10 trade documents/month",
-      "Network management (up to 20 partners)",
-      "E-Docs (basic templates)",
-      "Email support",
+      ["Create import and export trades", true],
+      ["Standard trade document formats", true],
+      ["Create documents manually from templates", true],
+      ["Upload and store documents securely in the cloud", true],
+      ["AI document generation", false],
+      ["TradeMind AI discrepancy check", false],
     ],
-    highlighted: false,
-  },
-  {
-    name: "Professional",
-    description: "For growing businesses with active trade workflows",
-    monthly: 2999,
-    annual: 29990,
-    color: "#4c5fd5",
-    bg: "#eceffb",
-    features: [
-      "Everything in Starter",
-      "Advanced AI document analysis",
-      "Unlimited trade documents",
-      "Business finance applications",
-      "Lender quotation dashboard",
-      "LC discrepancy checking",
-      "E-Docs (all templates)",
-      "Priority support",
-    ],
-    highlighted: true,
+    popular: false,
   },
   {
     name: "Enterprise",
-    description: "For large organizations with custom requirements",
-    monthly: null,
-    annual: null,
-    color: "#0f9a8a",
-    bg: "#ddf4ee",
+    description: "AI-enabled trade documentation for all non-LC trades.",
+    price: { half: 18000, year: 24000 },
     features: [
-      "Everything in Professional",
-      "AI client assessment",
-      "Custom finance categories",
-      "Unlimited network partners",
-      "Dedicated account manager",
-      "API access",
-      "Custom integrations",
-      "SLA & priority support",
+      ["Everything in Basic", true],
+      ["Upload your PO and AI drafts the rest of the trade documents", true],
+      ["Review and edit every AI-generated document", true],
+      ["TradeMind AI cross-checks documents and flags discrepancies", true],
+      ["Hours of documentation work cut to minutes", true],
+      ["AI documentation for LC trades", false],
     ],
-    highlighted: false,
+    popular: true,
   },
+  {
+    name: "Enterprise Plus",
+    description:
+      "AI-enabled documentation for every kind of trade, including LC-based trades.",
+    price: { half: 42000, year: 48000 },
+    features: [
+      ["Everything in Enterprise", true],
+      ["AI documentation for LC-based trades", true],
+      ["TradeMind AI checks documents against LC terms", true],
+      ["Catch LC discrepancies before presentation to the bank", true],
+      ["One plan for open-account and advance and LC trades", true],
+    ],
+    popular: false,
+  },
+] as const;
+
+const tabs: { id: Billing; label: string }[] = [
+  { id: "half", label: "Half yearly" },
+  { id: "year", label: "Yearly" },
 ];
 
 export function PricingSection() {
-  const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
+  const [billing, setBilling] = useState<Billing>("half");
 
   return (
     <section
@@ -82,7 +78,7 @@ export function PricingSection() {
               <span className="gradient-text">fits your trade</span>
             </>
           }
-          description="Every plan includes the Trade Management portal. Upgrade as your document volume and finance activity grow."
+          description="Every plan includes the Trade Management portal. Pick the documentation plan that matches your trades."
         />
 
         <div className="mt-8 flex justify-center">
@@ -91,167 +87,118 @@ export function PricingSection() {
             aria-label="Billing period"
             className="inline-flex rounded-xl border border-brand-line bg-white p-1 shadow-soft"
           >
-            {(["monthly", "annual"] as const).map((b) => (
+            {tabs.map((t) => (
               <button
-                key={b}
+                key={t.id}
                 role="radio"
-                aria-checked={billing === b}
-                onClick={() => setBilling(b)}
+                aria-checked={billing === t.id}
+                onClick={() => setBilling(t.id)}
                 className={cn(
-                  "relative rounded-lg px-4 py-2 text-sm font-medium transition-colors",
-                  billing === b
+                  "relative rounded-lg px-5 py-2 text-sm font-medium transition-colors",
+                  billing === t.id
                     ? "text-white"
                     : "text-brand-slate hover:text-brand-ink",
                 )}
               >
-                {billing === b && (
+                {billing === t.id && (
                   <motion.span
                     layoutId="billing-pill"
                     className="absolute inset-0 rounded-lg bg-brand-navy"
                     transition={{ type: "spring", stiffness: 400, damping: 34 }}
                   />
                 )}
-                <span className="relative flex items-center gap-1.5">
-                  {b === "monthly" ? "Monthly" : "Annual"}
-                  {b === "annual" && (
-                    <span
-                      className={cn(
-                        "rounded-full px-1.5 py-0.5 text-[10px] font-semibold",
-                        billing === b
-                          ? "bg-white/15 text-white"
-                          : "bg-brand-mint text-brand-turquoise",
-                      )}
-                    >
-                      Save ~17%
-                    </span>
-                  )}
-                </span>
+                <span className="relative">{t.label}</span>
               </button>
             ))}
           </div>
         </div>
 
-        <div className="mt-10 grid items-stretch gap-5 lg:grid-cols-3">
-          {plans.map((plan, i) => {
-            const dark = plan.highlighted;
-            const custom = plan.monthly === null;
-            return (
-              <motion.div
-                key={plan.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{
-                  duration: 0.6,
-                  delay: i * 0.08,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
+        <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-3">
+          {plans.map((plan, i) => (
+            <motion.div
+              key={plan.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{
+                duration: 0.6,
+                delay: i * 0.08,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className={cn(
+                "relative flex flex-col rounded-3xl bg-white p-6 transition duration-300 hover:-translate-y-1 sm:p-7",
+                plan.popular
+                  ? "border-2 border-brand-blue shadow-lift"
+                  : "border border-brand-line shadow-soft hover:shadow-lift",
+              )}
+            >
+              {plan.popular && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#f2b01e] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#022350]">
+                  Most popular
+                </span>
+              )}
+              <p className="font-mono text-[11px] uppercase tracking-wider text-brand-slate">
+                Plan {i + 1}
+              </p>
+              <h3 className="mt-2 font-heading text-2xl font-semibold text-brand-ink">
+                {plan.name}
+              </h3>
+              <p className="mt-2 min-h-[2.75rem] text-sm text-brand-slate">
+                {plan.description}
+              </p>
+
+              <div className="mt-5 border-t border-brand-line pt-5">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={billing}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <span className="kbd-num font-heading text-4xl font-semibold tracking-tight text-brand-ink">
+                      ₹{plan.price[billing].toLocaleString("en-IN")}
+                    </span>
+                    <p className="mt-1 text-xs text-brand-slate">
+                      per subscription
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              <ul className="mt-5 flex-1 space-y-3 border-t border-brand-line pt-5">
+                {plan.features.map(([label, on]) => (
+                  <li key={label} className="flex items-start gap-2.5">
+                    {on ? (
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    ) : (
+                      <X className="mt-0.5 h-4 w-4 shrink-0 text-red-500" />
+                    )}
+                    <span
+                      className={cn(
+                        "text-sm",
+                        on ? "text-brand-ink" : "text-brand-slate/60",
+                      )}
+                    >
+                      {label}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href={SIGNUP_URL}
                 className={cn(
-                  "relative flex flex-col rounded-3xl p-6 sm:p-7 transition duration-300 hover:-translate-y-1",
-                  dark
-                    ? "border-2 border-brand-blue bg-white shadow-lift"
-                    : "border border-brand-line bg-white shadow-soft hover:shadow-lift",
+                  "mt-7 w-full",
+                  plan.popular ? "btn-primary" : "btn-secondary",
                 )}
               >
-                <div className="relative flex items-center justify-between">
-                  <h3 className={"text-lg font-semibold text-brand-ink"}>
-                    {plan.name}
-                  </h3>
-                  {dark && (
-                    <span className="rounded-full bg-brand-paleblue px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-brand-blue ring-1 ring-brand-blue/20">
-                      Most popular
-                    </span>
-                  )}
-                </div>
-                <p
-                  className={cn("relative mt-1.5 text-sm", "text-brand-slate")}
-                >
-                  {plan.description}
-                </p>
-
-                <div className="relative mt-6 h-14">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={billing}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.2 }}
-                      className="flex items-baseline gap-1"
-                    >
-                      {custom ? (
-                        <span
-                          className={
-                            "font-heading text-3xl font-semibold text-brand-ink"
-                          }
-                        >
-                          Custom
-                        </span>
-                      ) : (
-                        <>
-                          <span
-                            className={
-                              "kbd-num font-heading text-4xl font-semibold tracking-tight text-brand-ink"
-                            }
-                          >
-                            ₹
-                            {billing === "monthly"
-                              ? plan.monthly!.toLocaleString("en-IN")
-                              : plan.annual!.toLocaleString("en-IN")}
-                          </span>
-                          <span className={cn("text-sm", "text-brand-slate")}>
-                            /{billing === "monthly" ? "month" : "year"}
-                          </span>
-                        </>
-                      )}
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                <Link
-                  href={custom ? "/contact" : "/signup"}
-                  className={cn(
-                    "relative mt-2 w-full",
-                    custom ? "btn-secondary" : "btn-primary",
-                  )}
-                >
-                  {custom ? "Contact sales" : "Get started"}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-
-                <ul
-                  className={cn(
-                    "relative mt-6 space-y-2.5 border-t pt-6",
-                    "border-brand-line",
-                  )}
-                >
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5">
-                      <span
-                        className={cn(
-                          "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full",
-                          "",
-                        )}
-                        style={{ background: plan.bg, color: plan.color }}
-                      >
-                        <Check className="h-3 w-3" />
-                      </span>
-                      <span className={cn("text-sm", "text-brand-ink")}>
-                        {feature}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            );
-          })}
+                Choose {plan.name}
+              </Link>
+            </motion.div>
+          ))}
         </div>
-
-        <p className="mx-auto mt-8 flex max-w-2xl items-start justify-center gap-2 text-center text-xs text-brand-slate">
-          Plan names, prices and entitlements are shown for illustration. Actual
-          configuration and billing are managed within the platform.
-        </p>
       </div>
-    </section>
+    </section>  
   );
 }

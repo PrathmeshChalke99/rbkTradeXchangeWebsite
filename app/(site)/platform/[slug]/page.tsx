@@ -144,7 +144,7 @@ export default function ModulePage({ params }: { params: { slug: string } }) {
               { label: "Platform", href: "/platform" },
               { label: m.name },
             ]}
-            primary={{ label: "Get started", href: "/signup" }}
+            primary={{ label: "Get started", href: "https://dashboard.rbktradexchange.com/auth/sign-up" }}
             secondary={{ label: "All modules", href: "/platform" }}
           />
 

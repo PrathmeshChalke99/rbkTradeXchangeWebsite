@@ -67,7 +67,7 @@ export function HowHero({
               </>
             }
             text="Register, manage trades, apply for finance, compare lender quotations and generate documents, all in one workspace."
-            primary={{ label: "Create account", href: "/signup" }}
+            primary={{ label: "Create account", href: "https://dashboard.rbktradexchange.com/auth/sign-up" }}
             secondary={{ label: "View pricing", href: "/pricing" }}
           />
 

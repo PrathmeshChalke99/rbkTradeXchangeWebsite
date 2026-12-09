@@ -221,7 +221,7 @@ export function CategoryHero({
             eyebrow={stage}
             title={name}
             text={description}
-            primary={{ label: "Apply now", href: "/signup" }}
+            primary={{ label: "Apply now", href: "https://dashboard.rbktradexchange.com/auth/sign-up" }}
             secondary={{ label: "Talk to our team", href: "/contact" }}
           />
           {(productCount || subCount) && (

@@ -16,7 +16,7 @@ export default function PricingPage() {
     <>
       <PageHero compact eyebrow="Pricing" title={<>Plans that grow with <span className="gradient-text">your trade</span></>}
         description="A subscription unlocks the Trade Management portal. Finance pricing is separate and always set by participating lenders, never by RBK TradeXchange."
-        crumbs={[{ label: 'Pricing' }]} chips={['Monthly or annual billing', 'Upgrade any time', 'Entitlements managed in the portal']} />
+        crumbs={[{ label: 'Pricing' }]} chips={['Half-yearly or yearly billing', 'Upgrade any time', 'Entitlements managed in the portal']} />
       <PricingSection />
       <Section>
         <Heading center={false} eyebrow="Good to know" title="Pricing questions" action={<Link href="/faq" className="btn-secondary">All FAQs<ArrowRight className="h-4 w-4" /></Link>} />

@@ -62,7 +62,7 @@ export function ProductHero({
             eyebrow={catName}
             title={name}
             text={`${tagline} ${summary}`}
-            primary={{ label: `Apply for ${name}`, href: "/signup" }}
+            primary={{ label: `Apply for ${name}`, href: "https://dashboard.rbktradexchange.com/auth/sign-up" }}
             secondary={{ label: "Ask a question", href: "/contact" }}
           />
           <motion.ul
